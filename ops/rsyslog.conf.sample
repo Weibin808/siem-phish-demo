@@ -1,0 +1,5 @@
+# /etc/rsyslog.d/uh-phish.conf
+module(load="imudp")
+input(type="imudp" port="514")
+# replace 10.0.0.5 with your AMA/collector host
+*.*  @10.0.0.5:514

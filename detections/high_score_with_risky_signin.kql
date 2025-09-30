@@ -1,0 +1,13 @@
+let ModelEvents =
+  Syslog
+  | parse SyslogMessage with * "cs2=" score:real * "suser=" suser " " * "request=" url " " *
+  | where score >= 0.95
+  | project TimeGenerated, suser, url, score;
+
+ModelEvents
+| join kind=innerunique (
+    SigninLogs
+    | where ResultType == "0"
+    | summarize by UserPrincipalName, bin(TimeGenerated, 1h), LocationDetails
+) on $left.suser == $right.UserPrincipalName
+| project TimeGenerated, suser, score, url, LocationDetails

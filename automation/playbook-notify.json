@@ -1,0 +1,5 @@
+{
+  "name": "playbook-notify",
+  "description": "Placeholder for Sentinel Logic Apps playbook that notifies SOC and creates a ticket.",
+  "note": "Replace with a real workflow exported from your environment."
+}
